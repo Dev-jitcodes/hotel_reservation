@@ -1,0 +1,194 @@
+/* Custom Premium CSS overrides for Homely Admin Portal */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --bg-light-soft: #f8fafc;
+    --font-outfit: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    
+    /* Soft Status Colors (HSL based) */
+    --status-success-bg: hsl(142, 70%, 93%);
+    --status-success-text: hsl(142, 76%, 22%);
+    --status-warning-bg: hsl(38, 92%, 90%);
+    --status-warning-text: hsl(38, 92%, 25%);
+    --status-danger-bg: hsl(0, 84%, 93%);
+    --status-danger-text: hsl(0, 72%, 35%);
+    --status-info-bg: hsl(200, 80%, 93%);
+    --status-info-text: hsl(200, 80%, 25%);
+}
+
+/* Modern Typography */
+body {
+    font-family: var(--font-outfit) !important;
+    background-color: var(--bg-light-soft);
+}
+
+/* Sidebar Gradient Override */
+.bg-gradient-primary {
+    background: var(--primary-gradient) !important;
+    background-size: cover;
+}
+
+.sidebar .nav-item .nav-link {
+    font-family: var(--font-outfit);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    margin: 4px 12px;
+    padding: 10px 15px !important;
+    width: calc(100% - 24px);
+}
+
+.sidebar .nav-item .nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(4px);
+}
+
+.sidebar .nav-item.active .nav-link {
+    background: rgba(255, 255, 255, 0.2) !important;
+    font-weight: 600;
+}
+
+/* Card Styling - Premium Soft Shadows & Borders */
+.card {
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06) !important;
+}
+
+.card-header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+/* Premium Status Badges */
+.badge-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-status.success {
+    background-color: var(--status-success-bg);
+    color: var(--status-success-text);
+}
+
+.badge-status.primary {
+    background-color: hsl(220, 90%, 93%);
+    color: hsl(220, 90%, 35%);
+}
+
+.badge-status.warning {
+    background-color: var(--status-warning-bg);
+    color: var(--status-warning-text);
+}
+
+.badge-status.danger {
+    background-color: var(--status-danger-bg);
+    color: var(--status-danger-text);
+}
+
+.badge-status.info {
+    background-color: var(--status-info-bg);
+    color: var(--status-info-text);
+}
+
+/* Table Enhancements */
+.table {
+    color: #334155 !important;
+}
+
+.table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    border-top: none !important;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.04) !important;
+    color: #64748b;
+}
+
+.table td {
+    vertical-align: middle !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(79, 70, 229, 0.02) !important;
+}
+
+/* Search bar styling */
+.navbar-search .form-control {
+    border-radius: 20px 0 0 20px !important;
+    padding-left: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.navbar-search .btn-primary {
+    border-radius: 0 20px 20px 0 !important;
+    background: var(--primary-gradient);
+    border: none;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary-gradient) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25) !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35) !important;
+}
+
+.btn-circle {
+    border-radius: 50% !important;
+}
+
+/* Modal styling */
+.modal-content {
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1) !important;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Form inputs */
+.form-control {
+    border-radius: 8px !important;
+    border: 1px solid #cbd5e1;
+    font-family: var(--font-outfit);
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+    border-color: #6366f1 !important;
+}
+
+/* Interactive indicators */
+.interactive-row {
+    transition: background-color 0.2s;
+}
