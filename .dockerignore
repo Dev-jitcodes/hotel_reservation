@@ -1,0 +1,9 @@
+.git
+.vscode
+.gitignore
+.gemini
+.agents
+*.bak
+implementation_plan.md
+walkthrough.md
+task.md

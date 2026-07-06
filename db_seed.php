@@ -8,7 +8,6 @@ try {
     // Clear existing data to ensure a clean seed (since they are currently empty, or for resetting)
     $pdo->exec("SET FOREIGN_KEY_CHECKS = 0;");
     $pdo->exec("TRUNCATE TABLE bookings;");
-    $pdo->exec("TRUNCATE TABLE staff;");
     $pdo->exec("TRUNCATE TABLE users;");
     $pdo->exec("TRUNCATE TABLE rooms;");
     $pdo->exec("TRUNCATE TABLE branches;");

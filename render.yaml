@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: hotel-reservation-homely
+    env: docker
+    plan: free
+    region: oregon
+    envVars:
+      - key: DB_HOST
+        sync: false
+        placeholder: "Enter MySQL host URL (e.g. host.aivencloud.com)"
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        sync: false
+        placeholder: "Enter MySQL database name"
+      - key: DB_USER
+        sync: false
+        placeholder: "Enter MySQL user"
+      - key: DB_PASS
+        sync: false
+        placeholder: "Enter MySQL password"
