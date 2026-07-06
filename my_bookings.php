@@ -231,6 +231,11 @@ try {
               </a>
             </li>
             <li class="nav-item mt-3">
+              <a class="nav-link text-white-50 p-0" href="profile.php">
+                <i class="bi bi-person-gear me-2"></i> My Profile
+              </a>
+            </li>
+            <li class="nav-item mt-3">
               <a class="nav-link text-white-50 p-0" href="auth.php?action=logout">
                 <i class="bi bi-box-arrow-right me-2"></i> Logout
               </a>

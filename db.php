@@ -306,10 +306,11 @@ try {
             'menu_links_json' => json_encode([
                 ['label' => 'Home Gateway', 'url' => '#hotel-hero'],
                 ['label' => 'About Story', 'url' => '#about-home'],
-                ['label' => 'Suites & Rooms', 'url' => '#rooms-showcase'],
+                ['label' => 'Suites and Rooms', 'url' => '#rooms-showcase'],
+                ['label' => 'Virtual Tour', 'url' => '#resort-tour-video'],
                 ['label' => 'World Amenities', 'url' => '#amenities-cards'],
-                ['label' => 'Seasonal Deals', 'url' => '#offer-cards'],
-                ['label' => 'Local Attractions', 'url' => '#about-home']
+                ['label' => 'Testimonials', 'url' => '#testimonials'],
+                ['label' => 'Seasonal Deals', 'url' => '#offer-cards']
             ]),
             'quick_links_json' => json_encode([
                 ['label' => 'Home Gateway', 'url' => '#hotel-hero'],

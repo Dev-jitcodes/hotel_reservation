@@ -129,6 +129,7 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
             </a>
             <ul class="dropdown-menu dropdown-menu-end profile-dropdown-menu" aria-labelledby="navAccountDropdown">
               <?php if (isset($_SESSION['user_id'])): ?>
+                <li><a class="dropdown-item" href="profile.php"><i class="bi bi-person-gear me-2"></i>My Profile</a></li>
                 <li><a class="dropdown-item" href="my_bookings.php"><i class="bi bi-calendar-check me-2"></i>My Bookings</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" href="auth.php?action=logout"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
@@ -549,7 +550,7 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
         </div>
 
         <div class="text-center mt-5">
-          <a href="contact.php" class="explore-rooms-btn" id="browse-rooms-btn">
+          <a href="room_details.php" class="explore-rooms-btn" id="browse-rooms-btn">
             <span>Browse All Available Options</span>
             <i class="bi bi-arrow-right"></i>
           </a>
@@ -755,7 +756,9 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
         </div>
 
         <div class="text-center mt-5">
-          <a href="contact.php" class="btn-amenities" id="view-facilities-btn">View All Hotel Facilities</a>
+          <a href="availability.php" class="btn-amenities" id="view-facilities-btn">
+            <span>View All Hotel Facilities</span>
+          </a>
         </div>
 
       </div>
@@ -836,8 +839,8 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
                 <div class="content-header">
                   <h3 class="text-white">Luxury Suite Weekend</h3>
                   <div class="price-section">
-                    <span class="offer-price">$189</span>
-                    <span class="original-price">$270</span>
+                    <span class="offer-price">₹4599</span>
+                    <span class="original-price">₹6999</span>
                   </div>
                 </div>
                 <p>Indulge in our premium suite experience with panoramic city views, complimentary spa access, and
@@ -871,8 +874,8 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
                 <div class="content-header">
                   <h3 class="text-white">Executive Business Deal</h3>
                   <div class="price-section">
-                    <span class="offer-price">$299</span>
-                    <span class="original-price">$399</span>
+                    <span class="offer-price">₹5999</span>
+                    <span class="original-price">₹8999</span>
                   </div>
                 </div>
                 <p>Perfect for corporate travelers seeking absolute convenience. Includes private airport transfer,
@@ -907,8 +910,8 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
                 <div class="content-header">
                   <h3 class="text-white">Family Summer Escape</h3>
                   <div class="price-section">
-                    <span class="offer-price">$159</span>
-                    <span class="original-price">$220</span>
+                    <span class="offer-price">₹6999</span>
+                    <span class="original-price">₹9599</span>
                   </div>
                 </div>
                 <p>Create unforgettable memories with your kids. Packages feature spacious connected rooms, free kids
@@ -943,8 +946,8 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
                 <div class="content-header">
                   <h3 class="text-white">Romantic Honeymoon Retreat</h3>
                   <div class="price-section">
-                    <span class="offer-price">$249</span>
-                    <span class="original-price">$340</span>
+                    <span class="offer-price">₹6999</span>
+                    <span class="original-price">₹11999</span>
                   </div>
                 </div>
                 <p>Celebrate your love in style. Includes premium champagne, a couples aromatherapy massage, and a
@@ -1122,21 +1125,13 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
         <!-- Left Side Column: Large Links -->
         <div class="col-lg-6 col-md-7 border-end-custom h-100 d-flex flex-column justify-content-center">
           <ul class="drawer-nav-links text-start">
-            <?php 
-            $first = true;
-            foreach ($menu_links as $item): 
-            ?>
-              <li>
-                <a href="<?php echo htmlspecialchars($item['url']); ?>" 
-                   class="drawer-nav-item <?php echo $first ? 'active' : ''; ?>" 
-                   <?php if (strpos($item['url'], '#') === 0): ?>data-bs-dismiss="offcanvas"<?php endif; ?>>
-                  <?php echo htmlspecialchars($item['label']); ?>
-                </a>
-              </li>
-            <?php 
-              $first = false;
-            endforeach; 
-            ?>
+            <li><a href="#hotel-hero" class="drawer-nav-item active">Home Gateway</a></li>
+            <li><a href="#about-home" class="drawer-nav-item">About Story</a></li>
+            <li><a href="#rooms-showcase" class="drawer-nav-item">Suites and Rooms</a></li>
+            <li><a href="#resort-tour-video" class="drawer-nav-item">Virtual Tour</a></li>
+            <li><a href="#amenities-cards" class="drawer-nav-item">World Amenities</a></li>
+            <li><a href="#testimonials" class="drawer-nav-item">Testimonials</a></li>
+            <li><a href="#offer-cards" class="drawer-nav-item">Seasonal Deals</a></li>
             <li><a href="contact.php" class="drawer-nav-item">Contact Us</a></li>
           </ul>
         </div>
@@ -1147,25 +1142,25 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
             <h4 class="drawer-panel-title">Signature Collections</h4>
             <ul class="drawer-panel-list">
               <li>
-                <a href="#rooms-showcase" data-bs-dismiss="offcanvas">
+                <a href="#rooms-showcase">
                   <span class="d-block name">Royal Ocean Penthouse</span>
                   <span class="d-block desc text-muted-custom">Panoramic skyline views & private butler</span>
                 </a>
               </li>
               <li>
-                <a href="#rooms-showcase" data-bs-dismiss="offcanvas">
+                <a href="#rooms-showcase">
                   <span class="d-block name">Deluxe Garden Suite</span>
                   <span class="d-block desc text-muted-custom">Private balcony facing lush gardens</span>
                 </a>
               </li>
               <li>
-                <a href="#rooms-showcase" data-bs-dismiss="offcanvas">
+                <a href="#rooms-showcase">
                   <span class="d-block name">Executive Business Suite</span>
                   <span class="d-block desc text-muted-custom">Working desk & high city views</span>
                 </a>
               </li>
               <li>
-                <a href="#rooms-showcase" data-bs-dismiss="offcanvas">
+                <a href="#rooms-showcase">
                   <span class="d-block name">Wellness Spa Suite</span>
                   <span class="d-block desc text-muted-custom">In-room tub & wellness spa therapies</span>
                 </a>
@@ -1221,10 +1216,10 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
             <div class="tab-pane fade show active" id="login-pane" role="tabpanel" aria-labelledby="login-tab">
               <form id="modal-login-form">
                 <div class="mb-3 text-start">
-                  <label for="login-email" class="form-label modal-label">Email Address</label>
+                  <label for="login-email" class="form-label modal-label">Email Address or Mobile</label>
                   <div class="input-group-custom">
                     <i class="bi bi-envelope icon-input"></i>
-                    <input type="email" class="form-control modal-input" id="login-email" placeholder="name@example.com"
+                    <input type="text" class="form-control modal-input" id="login-email" placeholder="name@example.com or mobile no."
                       required>
                   </div>
                 </div>
@@ -1235,8 +1230,9 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
                   </div>
                   <div class="input-group-custom">
                     <i class="bi bi-lock icon-input"></i>
-                    <input type="password" class="form-control modal-input" id="login-password"
+                    <input type="password" class="form-control modal-input password-input" id="login-password"
                       placeholder="Enter password" required>
+                    <i class="bi bi-eye toggle-password"></i>
                   </div>
                 </div>
                 <div class="mb-4 d-flex justify-content-between align-items-center form-check-custom text-start">
@@ -1279,11 +1275,20 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
                   </div>
                 </div>
                 <div class="mb-3 text-start">
+                  <label for="register-phone" class="form-label modal-label">Mobile Number</label>
+                  <div class="input-group-custom">
+                    <i class="bi bi-phone icon-input"></i>
+                    <input type="tel" class="form-control modal-input" id="register-phone"
+                      placeholder="Enter mobile number" required>
+                  </div>
+                </div>
+                <div class="mb-3 text-start">
                   <label for="register-password" class="form-label modal-label">Password</label>
                   <div class="input-group-custom">
                     <i class="bi bi-lock icon-input"></i>
-                    <input type="password" class="form-control modal-input" id="register-password"
+                    <input type="password" class="form-control modal-input password-input" id="register-password"
                       placeholder="Create strong password" required>
+                    <i class="bi bi-eye toggle-password"></i>
                   </div>
                 </div>
                 <div class="mb-4 text-start">
@@ -1479,11 +1484,13 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
         e.preventDefault();
         const name = document.getElementById('register-name').value;
         const email = document.getElementById('register-email').value;
+        const phone = document.getElementById('register-phone').value;
         const password = document.getElementById('register-password').value;
 
         const formData = new FormData();
         formData.append('name', name);
         formData.append('email', email);
+        formData.append('phone', phone);
         formData.append('password', password);
 
         fetch('auth.php?action=register', {
@@ -1505,6 +1512,24 @@ $testimonials = json_decode(getHomepageSetting('testimonials_json', '[]'), true)
         });
       });
     }
+
+    // Password visibility toggle logic
+    document.querySelectorAll('.toggle-password').forEach(function(toggle) {
+      toggle.addEventListener('click', function() {
+        const input = this.parentElement.querySelector('input');
+        if (input) {
+          if (input.type === 'password') {
+            input.type = 'text';
+            this.classList.remove('bi-eye');
+            this.classList.add('bi-eye-slash');
+          } else {
+            input.type = 'password';
+            this.classList.remove('bi-eye-slash');
+            this.classList.add('bi-eye');
+          }
+        }
+      });
+    });
 
     // 9. About Home Gallery Slider Logic
     const galleryItems = [

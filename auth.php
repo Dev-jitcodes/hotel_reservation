@@ -12,10 +12,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'register') {
         $name = trim($_POST['name'] ?? '');
         $email = trim($_POST['email'] ?? '');
+        $phone = trim($_POST['phone'] ?? '');
         $password = $_POST['password'] ?? '';
 
-        if (empty($name) || empty($email) || empty($password)) {
-            echo json_encode(['success' => false, 'message' => 'Please fill in all required fields.']);
+        if (empty($name) || empty($email) || empty($phone) || empty($password)) {
+            echo json_encode(['success' => false, 'message' => 'Please fill in all required fields (including mobile number).']);
             exit;
         }
 
@@ -30,18 +31,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $last_name = $name_parts[1] ?? '';
 
         try {
-            // Check if email already exists
-            $stmt = $pdo->prepare("SELECT user_id FROM users WHERE email = ?");
-            $stmt->execute([$email]);
+            // Check if email or phone already exists
+            $stmt = $pdo->prepare("SELECT user_id FROM users WHERE email = ? OR (phone = ? AND phone IS NOT NULL AND phone != '')");
+            $stmt->execute([$email, $phone]);
             if ($stmt->fetch()) {
-                echo json_encode(['success' => false, 'message' => 'This email is already registered.']);
+                echo json_encode(['success' => false, 'message' => 'This email or mobile number is already registered.']);
                 exit;
             }
 
             // Insert new user
             $hashed_password = password_hash($password, PASSWORD_BCRYPT);
-            $stmt = $pdo->prepare("INSERT INTO users (first_name, last_name, email, role_type, password, phone) VALUES (?, ?, ?, 'user', ?, NULL)");
-            $stmt->execute([$first_name, $last_name, $email, $hashed_password]);
+            $stmt = $pdo->prepare("INSERT INTO users (first_name, last_name, email, role_type, password, phone) VALUES (?, ?, ?, 'user', ?, ?)");
+            $stmt->execute([$first_name, $last_name, $email, $hashed_password, $phone]);
 
             $new_user_id = $pdo->lastInsertId();
 
@@ -55,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['first_name'] = $first_name;
             $_SESSION['last_name'] = $last_name;
             $_SESSION['email'] = $email;
+            $_SESSION['phone'] = $phone;
             $_SESSION['role'] = 'customer';
 
             echo json_encode(['success' => true, 'message' => 'Account created successfully! Welcome to Hotel Homely.']);
@@ -66,18 +68,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
     } elseif ($action === 'login') {
-        $email = trim($_POST['email'] ?? '');
+        $login_id = trim($_POST['email'] ?? '');
         $password = $_POST['password'] ?? '';
 
-        if (empty($email) || empty($password)) {
-            echo json_encode(['success' => false, 'message' => 'Please enter both email and password.']);
+        if (empty($login_id) || empty($password)) {
+            echo json_encode(['success' => false, 'message' => 'Please enter email/mobile and password.']);
             exit;
         }
 
         try {
             // Verify in users table
-            $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
-            $stmt->execute([$email]);
+            $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ? OR phone = ?");
+            $stmt->execute([$login_id, $login_id]);
             $user = $stmt->fetch();
 
             if ($user && password_verify($password, $user['password'])) {
@@ -91,12 +93,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['first_name'] = $user['first_name'];
                 $_SESSION['last_name'] = $user['last_name'];
                 $_SESSION['email'] = $user['email'];
+                $_SESSION['phone'] = $user['phone'];
                 $_SESSION['role'] = 'customer';
 
                 echo json_encode(['success' => true, 'message' => 'Welcome back! Successfully logged in.']);
                 exit;
             } else {
-                echo json_encode(['success' => false, 'message' => 'Invalid email or password.']);
+                echo json_encode(['success' => false, 'message' => 'Invalid email/mobile or password.']);
                 exit;
             }
 
